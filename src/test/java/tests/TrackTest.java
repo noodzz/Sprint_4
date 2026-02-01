@@ -1,22 +1,15 @@
 package tests;
 
-import io.github.bonigarcia.wdm.WebDriverManager;
-import org.junit.After;
 import org.junit.Assert;
-import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
 import pages.BasePage;
-import pages.MainPage;
 import pages.TrackPage;
+import utils.Urls;
 
 @RunWith(Parameterized.class)
-public class TrackTest {
-    private WebDriver driver;
-
+public class TrackTest extends BaseTest {
     private final String trackNumber;
     private final String expectedLink = "https://qa-scooter.praktikum-services.ru/track";
 
@@ -24,7 +17,7 @@ public class TrackTest {
         this.trackNumber = trackNumber;
     }
 
-    @Parameterized.Parameters
+    @Parameterized.Parameters(name = "Тестовые данные: {0}")
     public static Object[][] getTrackNumberData() {
         return new Object[][] {
                 {"0"},
@@ -33,16 +26,9 @@ public class TrackTest {
         };
     }
 
-    @Before
-    public void setup() {
-        WebDriverManager.chromedriver().setup();
-        driver = new ChromeDriver();
-
-        driver.get("https://qa-scooter.praktikum-services.ru/");
-    }
-
     @Test
     public void checkURL() {
+        driver.get(Urls.BASE);
         BasePage objBasePage = new BasePage(driver);
         objBasePage.trackOrder(trackNumber);
 
@@ -52,6 +38,7 @@ public class TrackTest {
 
     @Test
     public void checkError() {
+        driver.get(Urls.BASE);
         BasePage objBasePage = new BasePage(driver);
         objBasePage.trackOrder(trackNumber);
 
@@ -60,8 +47,4 @@ public class TrackTest {
         Assert.assertTrue(objTrackPage.isErrorDisplayed());
     }
 
-    @After
-    public void tearDown() {
-        driver.quit();
-    }
 }

@@ -1,22 +1,14 @@
 package tests;
 
-import io.github.bonigarcia.wdm.WebDriverManager;
-import org.junit.After;
 import org.junit.Assert;
-import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.firefox.FirefoxDriver;
-import org.openqa.selenium.firefox.FirefoxOptions;
 import pages.*;
+import utils.Urls;
 
 @RunWith(Parameterized.class)
-public class OrderTest {
-    private WebDriver driver;
-
+public class OrderTest extends BaseTest {
     private final String firstName;
     private final String lastName;
     private final String address;
@@ -54,7 +46,7 @@ public class OrderTest {
     }
 
 
-    @Parameterized.Parameters
+    @Parameterized.Parameters(name = "Тестовые данные: {0}, {1}, {2}, {3}, {4}, {5}, {6}")
     public static Object[][] fillForWhomData() {
         return new Object[][] {
                 {"Анастасия", "Иванова", "Пушкина 48", "Комсомольская", "+79389987738", "01.02.2026", "двое суток"},
@@ -62,21 +54,9 @@ public class OrderTest {
         };
     }
 
-    @Before
-    public void setup() {
-        WebDriverManager.chromedriver().setup();
-        driver = new ChromeDriver();
-//        FirefoxOptions options = new FirefoxOptions();
-//        options.setBinary("/Applications/Firefox.app/Contents/MacOS/firefox");
-//
-//        WebDriverManager.firefoxdriver().setup();
-//        driver = new FirefoxDriver(options);
-
-        driver.get("https://qa-scooter.praktikum-services.ru/");
-    }
-
     @Test
     public void orderFromHeaderButton() {
+        driver.get(Urls.BASE);
         MainPage objMainPage = new MainPage(driver);
         objMainPage.acceptCookie();
         objMainPage.clickHeaderOrderButton();
@@ -85,14 +65,11 @@ public class OrderTest {
 
     @Test
     public void orderFromMiddleButton() {
+        driver.get(Urls.BASE);
         MainPage objMainPage = new MainPage(driver);
         objMainPage.acceptCookie();
         objMainPage.clickMiddleOrderButton();
         makeOrder();
     }
 
-    @After
-    public void tearDown() {
-        driver.quit();
-    }
 }

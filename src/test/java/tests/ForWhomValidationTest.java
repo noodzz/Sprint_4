@@ -1,20 +1,14 @@
 package tests;
 
-import io.github.bonigarcia.wdm.WebDriverManager;
-import org.junit.After;
 import org.junit.Assert;
-import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
 import pages.OrderPageForWhom;
+import utils.Urls;
 
 @RunWith(Parameterized.class)
-public class ForWhomValidationTest {
-    private WebDriver driver;
-
+public class ForWhomValidationTest extends BaseTest {
     private final String firstName;
     private final String lastName;
     private final String address;
@@ -29,7 +23,7 @@ public class ForWhomValidationTest {
         this.phoneNumber = phoneNumber;
     }
 
-    @Parameterized.Parameters
+    @Parameterized.Parameters(name = "Тестовые данные: {0}, {1}, {2}, {3}, {4}")
     public static Object[][] fillForWhomData() {
         return new Object[][] {
                 {"", "Иванова", "Пушкина 48", "Комсомольская", "+79389987738"},
@@ -40,16 +34,9 @@ public class ForWhomValidationTest {
         };
     }
 
-    @Before
-    public void setup() {
-        WebDriverManager.chromedriver().setup();
-        driver = new ChromeDriver();
-
-        driver.get("https://qa-scooter.praktikum-services.ru/order");
-    }
-
     @Test
     public void shouldShowValidationErrorForInvalidOrderData() {
+        driver.get(Urls.ORDER);
         OrderPageForWhom objOrderPageForWhom = new OrderPageForWhom(driver);
         objOrderPageForWhom.waitForLoadForm();
         objOrderPageForWhom.acceptCookie();
@@ -60,10 +47,5 @@ public class ForWhomValidationTest {
                 objOrderPageForWhom.isAnyErrorDisplayed()
         );
 
-    }
-
-    @After
-    public void tearDown() {
-        driver.quit();
     }
 }

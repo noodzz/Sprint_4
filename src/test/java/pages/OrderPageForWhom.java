@@ -1,15 +1,13 @@
 package pages;
 
 import org.openqa.selenium.By;
-import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.util.List;
 
-public class OrderPageForWhom extends BasePage{
+public class OrderPageForWhom extends BasePage {
     //Локаторы формы "Для кого самокат"
     private By firstName = By.xpath(".//input[contains(@placeholder, 'Имя')]");
     private By lastName = By.xpath(".//input[contains(@placeholder,'Фамилия')]");

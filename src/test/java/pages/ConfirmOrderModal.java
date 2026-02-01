@@ -25,7 +25,7 @@ public class ConfirmOrderModal {
     }
 
     public boolean isModalDisplayed() {
-        List<WebElement> elements = driver.findElements(By.xpath(".//button[text()='Да']"));
+        List<WebElement> elements = driver.findElements(yesButton);
         return !elements.isEmpty() && elements.get(0).isDisplayed();
     }
 

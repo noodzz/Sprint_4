@@ -1,22 +1,16 @@
 package tests;
 
-import io.github.bonigarcia.wdm.WebDriverManager;
-import org.junit.After;
 import org.junit.Assert;
-import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
 import pages.ConfirmOrderModal;
 import pages.OrderPageAboutRent;
 import pages.OrderPageForWhom;
+import utils.Urls;
 
 @RunWith(Parameterized.class)
-public class AboutRentValidationTest {
-    private WebDriver driver;
-
+public class AboutRentValidationTest extends BaseTest {
     private final String date;
     private final String rentalPeriod;
 
@@ -25,20 +19,12 @@ public class AboutRentValidationTest {
         this.rentalPeriod = rentalPeriod;
     }
 
-    @Parameterized.Parameters
+    @Parameterized.Parameters(name = "Тестовые данные: {0}, {1}")
     public static Object[][] data() {
         return new Object[][]{
                 {"", "двое суток"},
                 {"01.02.2026", ""},
         };
-    }
-
-    @Before
-    public void setup() {
-        WebDriverManager.chromedriver().setup();
-        driver = new ChromeDriver();
-
-        driver.get("https://qa-scooter.praktikum-services.ru/order");
     }
 
     private void fillValidForWhomForm() {
@@ -50,6 +36,7 @@ public class AboutRentValidationTest {
 
     @Test
     public void shouldValidateAboutRentForm() {
+        driver.get(Urls.ORDER);
         fillValidForWhomForm(); // первая форма всегда валидная
 
         OrderPageAboutRent rentForm = new OrderPageAboutRent(driver);
@@ -63,8 +50,4 @@ public class AboutRentValidationTest {
         ), objConfirmOrderModal.isModalDisplayed());
     }
 
-    @After
-    public void tearDown() {
-        driver.quit();
-    }
 }
